@@ -98,6 +98,8 @@ def main():
     y += 6
 
     # --- hero illustration ---
+    # Cover-crop: scale the hero so it fills the target box on both
+    # axes, then crop the overflow symmetrically from the centre.
     hero = Image.open("hero.png").convert("RGB")
     hw, hh = hero.size
     target_w, target_h = CONTENT, 230

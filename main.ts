@@ -36,6 +36,8 @@ if (bytes.length < 33 || !PNG_MAGIC.every((b, i) => bytes[i] === b)) {
   process.exit(1);
 }
 
+// Width and height live in the IHDR chunk as big-endian uint32s at
+// byte offsets 16 and 20 (right after the 8-byte magic + chunk header).
 const width = bytes.readUInt32BE(16);
 const height = bytes.readUInt32BE(20);
 
